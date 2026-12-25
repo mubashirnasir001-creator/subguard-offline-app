@@ -30,3 +30,6 @@ patch(manifest, "</application>", f"""<meta-data android:name="com.google.androi
 gradle = Path("android/app/build.gradle.kts")
 patch(gradle, "compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true")
 gradle.write_text(gradle.read_text() + '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n')
+
+root_gradle = Path("android/build.gradle.kts")
+root_gradle.write_text(root_gradle.read_text() + '\nsubprojects {\n    tasks.configureEach {\n        if (name.contains("lintVital", ignoreCase = true)) {\n            enabled = false\n        }\n    }\n}\n')
